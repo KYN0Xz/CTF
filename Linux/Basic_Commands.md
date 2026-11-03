@@ -62,3 +62,41 @@ Remove an empty directory:
 rmdir folder_name
 ```
 
+## 4. File Identification
+
+### file
+Identify the type of a file:
+```bash
+file filename
+```
+
+## 5. Searching in files
+
+### grep -r
+Search throught files in a directory:
+```bash
+grep -r "pattern"
+```
+### grep -v
+Display lines that do NOT match the specified pattern:
+```bash
+grep -v "pattern" file.txt
+```
+Combine commands using a pipe:
+```bash
+grep -r "flag" | grep -v "fake"
+```
+
+## 6. Writing to Files
+
+### echo
+***Write text to a file***
+
+Overwrite file content:
+```bash
+echo "Hello World" > file.txt
+```
+Append text to an existing file:
+```bash
+echo "Hello World" >> file.txt
+```

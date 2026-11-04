@@ -24,13 +24,32 @@
 
 * Note:
 Extract hidden data (steghide)
+
 ## 3. Image Analysis Techniques
 
-### - **RGB Channel Separation** 
-Analyze Red, Green, and Blue channels independently.
+### - LSB / MSB
 
-### - **Pixel Manipulation** 
-Inspect and modify individual pixel values.
+Extracting hidden information from the least/most significant bits of pixel values.
+
+**LSB (Least Significant Bit):**
+
+```python
+channel_x & 1
+```
+
+**MSB (Most Significant Bit):**
+
+```python
+(channel_x >> 7) & 1
+```
+
+### - RGB Channel Analysis
+
+Analyzing Red, Green, and Blue channels separately to detect hidden information.
+
+### - Pixel Manipulation
+
+Analyzing or modifying pixel values to reveal hidden information.
 
 ### - **Header and Footer Inspection** 
 Check file signatures and extra data.

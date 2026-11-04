@@ -2,47 +2,46 @@
 
 ## 1. Navigation Commands
 
-### pwd
-Display the current path:
+### - pwd
+Displays the current path.
 ```bash
 pwd
 ```
 
-### cd
-Change the current directory:
+### - cd
+Changes the current directory.
 ```bash
 cd folder_name
 ```
-Go back to the parent directory:
+Moves back to the parent directory.
 ```bash
 cd ..
 ```
-Go to the home directory:
+Moves to the home directory.
 ```bash
 cd ~
 ```
 
 ## 2. File Operations
 
-### cat
-Display the contents of a file:
+### - cat
+Displays the contents of a file.
 ```bash
 cat file.txt
 ```
 
-### touch
-Create an empty file:
+### - touch
+Creates an empty file.
 ```bash
 touch file.txt
 ```
 
-### rm
-Remove a file:
+### - rm
+Removes a file.
 ```bash
-rim file.txt
+rm file.txt
 ```
 
-## rm -rf
 Remove files and directories forcefully:
 ```bash
 rm -rf folder_name
@@ -50,47 +49,62 @@ rm -rf folder_name
 
 ## 3. Directory Management
 
-### mkdir
-Create a new directory:
+### - mkdir
+Creates a new directory.
 ```bash
 mkdir folder_name
 ```
 
-### rmdir
-Remove an empty directory:
+### - rmdir
+Removes an empty directory.
 ```bash
 rmdir folder_name
 ```
 
-## 4. File Identification
+## 4. File and Directory Information
 
-### file
-Identify the type of a file:
+### - file
+Identifies the type of a file.
 ```bash
 file filename
 ```
+### - stat
+Displays detailed file information, including size and permissions.
+```bash
+stat filename
+```
+### - head
+Displays the first x lines.
+```bash
+head -n x
+```
+### - tail
+Displays the last x lines.
+```bash
+tail -n x
+```
 
-## 5. Searching in files
+## 5. Searching in Files
 
-### grep -r
-Search throught files in a directory:
+### - grep
+Displays lines that match the specified pattern.
+```bash
+grep "pattern"
+```
+
+Search through files in a directory for the specified pattern:
 ```bash
 grep -r "pattern"
 ```
-### grep -v
-Display lines that do NOT match the specified pattern:
+Displays lines that do **NOT** match the specified pattern:
 ```bash
-grep -v "pattern" file.txt
-```
-Combine commands using a pipe:
-```bash
-grep -r "flag" | grep -v "fake"
+grep -v "pattern"
 ```
 
 ## 6. Writing to Files
 
-### echo
-***Write text to a file***
+### - echo
+**Writes text to a file.**
 
 Overwrite file content:
 ```bash

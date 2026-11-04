@@ -14,7 +14,7 @@ u
 ### ord()
 Converts a character into its Unicode code point.
 ```bash
-ord('u)
+ord('u')
 ```
 *Output:*
 ```bash

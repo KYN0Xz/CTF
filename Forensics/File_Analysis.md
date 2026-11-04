@@ -2,25 +2,25 @@
 
 ## 1. File Inspection
 
-### strings
+### - strings
 Extracts readable strings from binary files.
 ```bash
 strings filename
 ```
 
-### xxd
+### - xxd
 Displays file contents in hexadecimal format.
 ```bash
 xxd filename
 ```
 
-### hexedit
+### - hexedit
 Opens a file in a hexadecimal editor.
 ```bash
 hexedit filename
 ```
 
-### exiftool
+### - exiftool
 Extracts metadata from files.
 ```bash
 exiftool filename
@@ -28,21 +28,21 @@ exiftool filename
 
 # 2. File Extraction
 
-### binwalk
+### - binwalk
 Identifies embedded files and data inside other files.
 ```bash
 binwalk filename
 ```
-*Extract embedded files:*
+Extract embedded files:
 ```bash
 binwalk -e filename
 ```
-*Recursive extraction:*
+Recursive extraction:
 ```bash
 binwalk -Me filename
 ```
 
-### foremost
+### - foremost
 Recovers file based on their file signatures.
 ```bash
 foremost -i input_file -o output_file
@@ -52,7 +52,7 @@ foremost -i input_file -o output_file
 foremost -q -i input_file -o output_file
 ```
 
-### dd
+### - dd
 **1. skip**
 
 Skips a specified number of input blocks before starts to read.
@@ -79,35 +79,14 @@ dd if=input_file of=output_file bs=1 skip=10 count=20
 
 ## 3. PDF Analysis
 
-### pdfextract
+### - pdfextract
 Extracts embedded resources from PDF files.
 ```bash
 pdfextract filename.pdf
 ```
-Other useful commands in PDF files:
+Other useful commands:
 ```bash
 exiftool filename.pdf
 strings filename.pdf
 binwalk filename.pdf
 ```
-
-## 4. Image Analysis
-Useful tools:
-- Pillow (Python)
-- GIMP
-- ImageMagick
-
-Useful commands:
-```bash
-exiftool image.png
-strings image.png
-binwalk image.png
-hexedit image.png
-xxd image.png
-```
-
-Useful techniques:
-- RGB channel seperation
-- Pixels manipulation
-- Image resizing and cropping
-- Header and footer inspection

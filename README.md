@@ -1,2 +1,2 @@
-# CTF-CheatSheet
+# CTF
 My personal CTF notes, techniques and commands

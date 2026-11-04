@@ -13,14 +13,17 @@
 
 | Command | Description |
 |---|---|
-| `file image.png` | Identifies the file type and format. |
-| `exiftool image.png`| Extracts image metadata. |
-| `strings image.png` | Extracts readable text from the image file. |
-| `binwalk image.png` | Detects embedded files and hidden data. |
-| `xxd image.png` | Displays the file contents in hexadecimal format. |
-| `hexedit image.png` | open the file in a hexadecimal editor. |
+| `file` | Identifies the file type and format. |
+| `exiftool`| Extracts image metadata. |
+| `strings` | Extracts readable text from the image file. |
+| `binwalk` | Detects embedded files and hidden data. |
+| `xxd` | Displays the file contents in hexadecimal format. |
+| `hexedit` | Opens the file in a hexadecimal editor. |
+| `steghide extract -sf` | Extracts hidden data from supported image and audio files. |
+| `zsteg` | Analyzes PNG files for hidden data. |
 
-
+* Note:
+Extract hidden data (steghide)
 ## 3. Image Analysis Techniques
 
 ### - **RGB Channel Separation** 

@@ -91,11 +91,12 @@ print(bits)
 ```
 ---
 
-### Make a new image
+### Create new image
 
 ```py
 from PIL import Image
-img = Image.new("RGB", (600, 400), "black")
+#img = Image.new("RGB", (width, height), "color")
+#img = Image.new("RBG", (width, height), (r, g, b))
 w, h = img.size
 pixels = img.load()
 

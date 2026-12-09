@@ -1,92 +1,24 @@
 # File Analysis
 
 ## 1. File Inspection
+| Command | Description |
+|---|---|
+| `strings` | Extracts readable text from the image file. |
+| `xxd`| Displays the file contents in hexadecimal format. |
+| `exiftool` | Extracts metadata from files. |
+| `hexedit` | Opens the file in a hexadecimal editor. |
 
-### - strings
-Extracts readable strings from binary files.
-```bash
-strings filename
-```
 
-### - xxd
-Displays file contents in hexadecimal format.
-```bash
-xxd filename
-```
 
-### - hexedit
-Opens a file in a hexadecimal editor.
-```bash
-hexedit filename
-```
+## 2. File Extraction
 
-### - exiftool
-Extracts metadata from files.
-```bash
-exiftool filename
-```
-
-# 2. File Extraction
-
-### - binwalk
-Identifies embedded files and data inside other files.
-```bash
-binwalk filename
-```
-Extract embedded files:
-```bash
-binwalk -e filename
-```
-Recursive extraction:
-```bash
-binwalk -Me filename
-```
-
-### - foremost
-Recovers file based on their file signatures.
-```bash
-foremost -i input_file -o output_file
-```
-*Quick mode:*
-```bash
-foremost -q -i input_file -o output_file
-```
-
-### - dd
-**1. skip**
-
-Skips a specified number of input blocks before starts to read.
-```bash
-dd if=input_file of=output_file bs=1 skip=10
-```
-*Skips the first 10 bytes and starts reading from byte 11.*
-
-**2. count**
-
-Specifies the number of input blocks to copy.
-```bash
-dd if=input_file of=output_file bs=1 count=20
-```
-*Copies the first 20 bytes of the input file.*
-
-**3. skip+count**
-
-Skips a specified number of blocks and copies the specified number of subsequent blocks.
-```bash
-dd if=input_file of=output_file bs=1 skip=10 count=20
-```
-*Skips the first 10 bytes and extracts the next 20 bytes (bytes 11-30).*
+| Command | Description |
+|---|---|
+| `binwalk`<br>`binwalk -e`<br>`binwalk -Me` | Identifies embedded files and data inside other files.<br>Extracts embedded files.<br>Recursive extraction. |
+| `foremost -i input_file -o output_file` | Recovers file based on their file signatures. |
+| `dd if=input_file of=output_file bs=1 skip=10`<br>`dd if=input_file of=output_file bs=1 count=10`<br>`dd if=input_file of=output_file bs=1 skip=10 count=20`| Skips the first 10 bytes.<br>Copies the first 10 bytes.<br>Skips the first 10 bytes and copies the next 20 bytes (11-30) |
 
 ## 3. PDF Analysis
+`pdfextract`
 
-### - pdfextract
 Extracts embedded resources from PDF files.
-```bash
-pdfextract filename.pdf
-```
-Other useful commands:
-```bash
-exiftool filename.pdf
-strings filename.pdf
-binwalk filename.pdf
-```

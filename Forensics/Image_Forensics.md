@@ -31,18 +31,6 @@ Extract hidden data (steghide)
 
 Extracting hidden information from the least/most significant bits of pixel values.
 
-**LSB (Least Significant Bit):**
-
-```python
-channel_x & 1
-```
-
-**MSB (Most Significant Bit):**
-
-```python
-(channel_x >> 7) & 1
-```
-
 ### - RGB Channel Analysis
 
 Analyzing Red, Green, and Blue channels separately to detect hidden information.

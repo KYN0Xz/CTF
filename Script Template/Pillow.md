@@ -3,7 +3,7 @@
 ### Simple image scan
 ```py
 from PIL import Image
-img = Image.open("<imagename>")
+img = Image.open(" ")
 w,h = img.size
 pixels = img.load()
 
@@ -18,7 +18,7 @@ for y in range(h):
 ### Print unrepeated pixels
 ```py
 from PIL import Image
-img = Image.open("<imagename>")
+img = Image.open(" ")
 w,h = img.size
 pixels = img.load()
 
@@ -35,7 +35,7 @@ print(pix)
 ### Change pixels
 ```py
 from PIL import Image
-img = Image.open("<imagename>")
+img = Image.open(" ")
 w,h = img.size
 pixels = img.load()
 
@@ -52,7 +52,7 @@ img.save(<out.png>)
 ### Extract LSB
 ```py
 from PIL import Image
-img = Image.open("<imagename>")
+img = Image.open(" ")
 w,h = img.size
 pixels = img.load()
 
@@ -73,7 +73,7 @@ print(bits)
 ### Extract MSB
 ```py
 from PIL import Image
-img = Image.open("<imagename>")
+img = Image.open(" ")
 w,h = img.size
 pixels = img.load()
 
@@ -95,7 +95,6 @@ print(bits)
 
 ```py
 from PIL import Image
-
 img = Image.new("RGB", (600, 400), "black")
 w, h = img.size
 pixels = img.load()
@@ -104,15 +103,14 @@ for y in range(h):
     for x in range(w):
         pixels[x, y] = (255, 0, 0)
 
-img.save("<output.png>")
+img.save(" ")
 ```
 
 ---
 ### Inspect image before starting
 ```py
 from PIL import Image
-
-img = Image.open("<imagename>")
+img = Image.open(" ")
 
 print(img.format)  # image format
 print(img.mode)    # image colors mode -> like rgb , rgba , grayscale
@@ -121,7 +119,7 @@ print(img.size)    # width and height
 
 ### Convert modes
 ```py
-img = Image.open("<imagename>")
+img = Image.open(" ")
 
 img = img.convert("RGB")
 # img = img.convert("RGBA")
@@ -132,6 +130,11 @@ img = img.convert("RGB")
 
 ### Reverse pixels scanning
 ```py
+from PIL import Image
+img = Image.open(" ")
+w,h = img.size
+pixels = img.load()
+
 for y in range(h-1, -1, -1):
     for x in range(w-1, -1, -1):
         r, g, b = pixels[x, y]
@@ -142,8 +145,7 @@ for y in range(h-1, -1, -1):
 
 ```py
 from PIL import Image
-
-img = Image.open("<imagename>").convert("RGB")
+img = Image.open(" ").convert("RGB")
 
 r, g, b = img.split()
 

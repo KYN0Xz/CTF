@@ -1,2 +1,2 @@
 # CTF
-My personal CTF notes, techniques and commands
+Personal CTF notes, techniques and commands

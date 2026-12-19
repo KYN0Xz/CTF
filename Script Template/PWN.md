@@ -1,6 +1,6 @@
 # PWN
 
-## 1. Basic PWN
+### Basic PWN
 ```python
 from pwn import *
 import sys
@@ -24,4 +24,3 @@ p.sendline(payload)
 p.interactive()
 ```
 
-## 2. 

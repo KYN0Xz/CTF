@@ -2,7 +2,7 @@
 
 | File Format | Extension | Hex Signature | ASCII |
 |---|---|---|---|
-| PNG | `.png` | `89 50 4E 47 0D 0A 1A 0A` | `.PNG....` |
+| PNG | `.png` | `89 50 4E 47 0D 0A 1A 0A 00 00 00 0d` | `.PNG....` |
 | JPEG | `.jpg, .jpeg` | `FF D8 FF` | - |
 | GIF87a | `.gif` | `47 49 46 38 37 61` | `GIF87a` |
 | GIF89a | `.gif` | `47 49 46 38 39 61` | `GIF89a` |

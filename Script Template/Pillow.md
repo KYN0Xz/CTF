@@ -4,13 +4,13 @@
 ```py
 from PIL import Image
 img = Image.open(" ")
-w,h = img.size
+width, heigth = img.size
 pixels = img.load()
 
-for y in range(h):
-  for x in range(w):
-    r,g,b = pixels[x,y]
-    # r,g,b,a = pixels[x,y]
+for x in range(width):
+  for y in range(height):
+    r, g, b = pixels[x, y]
+    # r, g, b, a = pixels[x, y]
 ```
 
 ---
@@ -19,13 +19,13 @@ for y in range(h):
 ```py
 from PIL import Image
 img = Image.open(" ")
-w,h = img.size
+width, height = img.size
 pixels = img.load()
 
 pix = set()
 
-for y in range(h):
-  for x in range(w):
+for x in range(width):
+  for y in range(height):
     pix.add(pixels[x,y])
 
 print(pix)
@@ -36,16 +36,16 @@ print(pix)
 ```py
 from PIL import Image
 img = Image.open(" ")
-w,h = img.size
+width, heigth = img.size
 pixels = img.load()
 
-for y in range(h):
-  for x in range(w):
-    r,g,b = pixels[x,y]
+for x in range(width):
+  for y in range(height):
+    r, g, b = pixels[x, y]
     if <condition>:
-        pixels[x,y] = (<r,g,b>)
+        pixels[x, y] = (<r,g,b>)
 
-img.save(<out.png>)
+img.save("out.png")
 ```
 ---
 
@@ -53,14 +53,14 @@ img.save(<out.png>)
 ```py
 from PIL import Image
 img = Image.open(" ")
-w,h = img.size
+width, height = img.size
 pixels = img.load()
 
 bits = ""
 
-for y in range(h):
-  for x in range(w):
-    r,g,b = pixels[x,y]
+for x in range(width):
+  for y in range(height):
+    r, g, b = pixels[x, y]
 
     bits += str(r & 1)
     # bits += str(g & 1)
@@ -74,14 +74,14 @@ print(bits)
 ```py
 from PIL import Image
 img = Image.open(" ")
-w,h = img.size
+width, height = img.size
 pixels = img.load()
 
 bits = ""
 
-for y in range(h):
-  for x in range(w):
-    r,g,b = pixels[x,y]
+for x in range(width):
+  for y in range(height):
+    r, g, b = pixels[x, y]
 
     bits += str((r >> 7) & 1)
     # bits += str((g >> 7) & 1)

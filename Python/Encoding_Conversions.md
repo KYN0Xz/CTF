@@ -69,4 +69,8 @@ bin(17)
 ```bash
 0b10001
 ```
-
+---
+## 6. utf-8 to latin-1
+```py
+data = data.decode("utf-8").encode("latin-1")
+```

@@ -4,13 +4,27 @@
 ```py
 from PIL import Image
 img = Image.open(" ")
-width, heigth = img.size
+width, height = img.size
 pixels = img.load()
 
 for x in range(width):
   for y in range(height):
     r, g, b = pixels[x, y]
     # r, g, b, a = pixels[x, y]
+```
+
+---
+
+### Reverse pixels scanning
+```py
+from PIL import Image
+img = Image.open(" ")
+width,height = img.size
+pixels = img.load()
+
+for x in range(width-1, -1, -1):
+    for y in range(height-1, -1, -1):
+        r, g, b = pixels[x, y]
 ```
 
 ---
@@ -36,7 +50,7 @@ print(pix)
 ```py
 from PIL import Image
 img = Image.open(" ")
-width, heigth = img.size
+width, height = img.size
 pixels = img.load()
 
 for x in range(width):
@@ -52,42 +66,74 @@ img.save("out.png")
 ### Extract LSB
 ```py
 from PIL import Image
-img = Image.open(" ")
+
+img = Image.open(" ").convert("RGB")
+
 width, height = img.size
 pixels = img.load()
 
-bits = ""
+bits = []
 
 for x in range(width):
-  for y in range(height):
-    r, g, b = pixels[x, y]
+    for y in range(height):
+        r, g, b = pixels[x, y]
 
-    bits += str(r & 1)
-    # bits += str(g & 1)
-    # bits += str(b & 1)
+        # Mode 1: Red
+        bits.append(str(r & 1))
 
-print(bits)
+        # Mode 2: Green
+        #bits.append(str(g & 1))
+
+        # Mode 3: Blue
+        #bits.append(str(b & 1))
+
+        # Mode 4: RGB
+        #bits.append(str(r & 1))
+        #bits.append(str(g & 1))
+        #bits.append(str(b & 1))
+
+
+binary = ''.join(bits)
+
+print(binary)
+
 ```
 ---
 
 ### Extract MSB
 ```py
 from PIL import Image
-img = Image.open(" ")
+
+img = Image.open("chall.png").convert("RGB")
+
 width, height = img.size
 pixels = img.load()
 
-bits = ""
+bits = []
 
 for x in range(width):
-  for y in range(height):
-    r, g, b = pixels[x, y]
+    for y in range(height):
+        r, g, b = pixels[x, y]
 
-    bits += str((r >> 7) & 1)
-    # bits += str((g >> 7) & 1)
-    # bits += str((b >> 7) & 1)
+        # Mode 1: Red
+        bits.append(str((r >> 7) & 1))
 
-print(bits)
+        # Mode 2: Green
+        #bits.append(str((g >> 7) & 1))
+
+        # Mode 3: Blue
+        #bits.append(str((b >> 7) & 1))
+
+        # Mode 4: RGB
+        #bits.append(str((r >> 7) & 1))
+        #bits.append(str((g >> 7) & 1))
+        #bits.append(str((b >> 7) & 1))
+
+
+binary = ''.join(bits)
+
+print(binary)
+
 ```
 ---
 
@@ -97,11 +143,11 @@ print(bits)
 from PIL import Image
 #img = Image.new("RGB", (width, height), "color")
 #img = Image.new("RBG", (width, height), (r, g, b))
-w, h = img.size
+width, height = img.size
 pixels = img.load()
 
-for y in range(h):
-    for x in range(w):
+for x in range(width):
+    for y in range(height):
         pixels[x, y] = (255, 0, 0)
 
 img.save(" ")
@@ -129,19 +175,6 @@ img = img.convert("RGB")
 
 ---
 
-### Reverse pixels scanning
-```py
-from PIL import Image
-img = Image.open(" ")
-w,h = img.size
-pixels = img.load()
-
-for y in range(h-1, -1, -1):
-    for x in range(w-1, -1, -1):
-        r, g, b = pixels[x, y]
-```
-
----
 ### Split RGB channels
 
 ```py

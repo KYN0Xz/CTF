@@ -5,8 +5,7 @@
 from scapy.all import *
 packets = rdpcap(' ')
 
-for p in packets:
-  p.show()
+packets[].show()
 ```
 
 ---
